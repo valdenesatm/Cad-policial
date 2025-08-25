@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Policial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+        
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/awesomplete@1.1.5/awesomplete.css" />
+    <script src="https://cdn.jsdelivr.net/npm/awesomplete@1.1.5/awesomplete.min.js"></script>
+    <style>
+        /* ==========================
+   Fonte e cores gerais
+========================== */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0a0a0a;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================
+   Header e Footer
+========================== */
+header,
+footer {
+  background-color: #001f3f;
+  text-align: center;
+  padding: 20px;
+  color: #00bfff;
+}
+
+header h1,
+footer p {
+  font-family: 'Orbitron', sans-serif;
+  margin: 0;
+}
+
+/* ==========================
+   Container principal
+========================== */
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #111;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* ==========================
+   Campos do formulário
+========================== */
+fieldset {
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 20px;
+  background-color: #1a1a1a;
+  flex: 1;
+  min-width: 300px;
+  box-sizing: border-box;
+  margin-top: 15px;
+}
+
+legend {
+  color: #00bfff;
+  font-weight: bold;
+  font-size: 1.2em;
+  padding: 0 10px;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.form-group {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #00bfff;
+}
+
+input,
+select,
+textarea {
+  padding: 10px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background-color: #222;
+  color: #fff;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #00bfff;
+  box-shadow: 0 0 5px #00bfff;
+}
+
+/* Placeholder e opções inválidas */
+input:placeholder-shown,
+select:invalid {
+  color: #6c6b6b;
+}
+
+/* ==========================
+   Botões do formulário
+========================== */
+.form-buttons {
+  position: relative; /* mantém no fluxo da página */
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px; /* separação do formulário */
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+}
+
+.form-buttons button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background-color 0.3s;
+  width: 120px;
+  height: 50px;
+}
+
+.submit-btn {
+  background-color: #00bfff;
+  color: #0a0a0a;
+}
+
+.submit-btn:hover {
+  background-color: #009acd;
+}
+
+.cancel-btn {
+  background-color: #ff4d4d;
+  color: #fff;
+}
+
+.cancel-btn:hover {
+  background-color: #cc0000;
+}
+
+/* ==========================
+   Responsividade
+========================== */
+@media (max-width: 700px) {
+  .form-row {
+    flex-direction: column;
+  }
+  .form-group {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .form-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  .form-buttons button {
+    width: 80%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1,
+  footer p {
+    font-size: 1.2em;
+  }
+}
+
+/* Estilo para as sugestões do Awesomplete */
+.awesomplete ul {
+  /* Define a cor de fundo da lista para garantir contraste */
+  background-color: #fff; 
+  /* Adiciona uma borda para separar visualmente do resto da página */
+  border: 1px solid #ccc;
+  border-top: none; 
+}
+
+.awesomplete ul li {
+  /* Altera a cor da fonte das sugestões para preto */
+  color: #000 !important; 
+}
+
+/* Opcional: Altera a cor de fundo quando o mouse passa por cima (hover) */
+.awesomplete ul li:hover {
+  background-color: #f0f0f0;
+}
+
+/* Opcional: Altera a cor do item selecionado (com a seta do teclado) */
+.awesomplete ul li.awesomplete-selected {
+  background-color: #ddd;
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Cadastro de Informações Policiais</h1>
+</header>
+
+<main class="container">
+    <form action="salvar.php" method="POST">
+
+        <fieldset>
+            <legend>Dados da Unidade</legend>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="risp">RISP</label>
+                    <select id="risp" name="risp" required aria-label="Selecione a RISP">
+                        <option value="">Selecione</option>
+                        <option value="1ª RISP – Região da Capital">1ª RISP – Região da Capital</option>
+                        <option value="2ª RISP – Região Metropolitana de Belém">2ª RISP – Região Metropolitana de Belém</option>
+                        <option value="3ª RISP – Região do Guamá">3ª RISP – Região do Guamá</option>
+                        <option value="4ª RISP – Região do Tocantins">4ª RISP – Região do Tocantins</option>
+                        <option value="5ª RISP – Região do Marajó Oriental">5ª RISP – Região do Marajó Oriental</option>
+                        <option value="6ª RISP – Região do Caeté">6ª RISP – Região do Caeté</option>
+                        <option value="7ª RISP – Região do Capim">7ª RISP – Região do Capim</option>
+                        <option value="8ª RISP – Região do Marajó Ocidental">8ª RISP – Região do Marajó Ocidental</option>
+                        <option value="9ª RISP – Região do Lago de Tucuruí">9ª RISP – Região do Lago de Tucuruí</option>
+                        <option value="10ª RISP – Região de Carajás">10ª RISP – Região de Carajás</option>
+                        <option value="11ª RISP – Região do Xingu">11ª RISP – Região do Xingu</option>
+                        <option value="12ª RISP – Região do Baixo Amazonas">12ª RISP – Região do Baixo Amazonas</option>
+                        <option value="13ª RISP – Região do Araguaia">13ª RISP – Região do Araguaia</option>
+                        <option value="14ª RISP – Região do Alto Xingu">14ª RISP – Região do Alto Xingu</option>
+                        <option value="15ª RISP – Região do Tapajós">15ª RISP – Região do Tapajós</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="unidade">Unidade</label>
+                    <input type="text" id="unidade" name="unidade" required aria-label="Digite a Unidade Policial">
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Autoridade e Boletim</legend>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="autoridade">Autoridade</label>
+                    <input type="text" id="autoridade" name="autoridade" required>
+                </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="boletim">Boletim de Ocorrência</label>
+                    <input type="text" id="boletim" name="boletim" placeholder="00000/0000.000000-0" maxlength="18" required>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Informações do Processo</legend>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="tipo_penal">Tipo Penal</label>
+                    <input type="text" id="tipo_penal" name="tipo_penal" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="procedimento">Procedimento</label>
+                    <select id="procedimento" name="procedimento" required aria-label="Selecione o Procedimento">
+                        <option value="">Selecione</option>
+                        <option value="IPL">IPL</option>
+                        <option value="TCO">TCO</option>
+                        <option value="FLAGRANTE">FLAGRANTE</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="tombo">Tombo</label>
+                    <input type="text" id="tombo" name="tombo" placeholder="00000/0000.000000-0" maxlength="18" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pje">PJE</label>
+                    <input type="text" id="pje" name="pje" placeholder="0000000.00.0000.0.00.0000" maxlength="25">
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Observações</legend>
+            <div class="form-row">
+                <div class="form-group" style="flex: 1 1 100%;">
+                    <label for="observacoes">Observações</label>
+                    <textarea id="observacoes" name="observacoes" rows="4"></textarea>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="form-buttons">
+            <button type="button" class="submit-btn" onclick="salvarEIr()">Próximo</button>
+            <button type="reset" class="cancel-btn">Cancelar</button>
+        </div>
+    </form>
+</main>
+<script>
+  /* ==========================
+   Máscaras e Formatação
+========================== */
+
+// Máscara do Boletim de Ocorrência
+const boletimInput = document.getElementById('numero');
+boletimInput.addEventListener('input', () => {
+  let valor = boletimInput.value.replace(/\D/g, '');
+  if (valor.length > 15) valor = valor.slice(0, 15);
+
+  if (valor.length > 13) {
+    valor = valor.replace(/^(\d{4})(\d{4})(\d{6})(\d{1})$/, "$1/$2.$3-$4");
+  } else if (valor.length > 7) {
+    valor = valor.replace(/^(\d{4})(\d{4})(\d{1,6})$/, "$1/$2.$3");
+  } else if (valor.length > 4) {
+    valor = valor.replace(/^(\d{4})(\d{1,4})$/, "$1/$2");
+  }
+
+  boletimInput.value = valor;
+});
+
+// Máscara de Procedimento / Tombamento (mesma lógica para os dois)
+const numero2Input = document.getElementById("numero2");
+numero2Input.addEventListener("input", (e) => {
+  let valor = e.target.value.replace(/\D/g, "").slice(0, 16);
+  let formatado = "";
+
+  if (valor.length > 0) formatado += valor.slice(0, 5);
+  if (valor.length > 5) formatado += "/" + valor.slice(5, 9);
+  if (valor.length > 9) formatado += "." + valor.slice(9, 15);
+  if (valor.length > 15) formatado += "-" + valor.slice(15, 16);
+
+  e.target.value = formatado;
+});
+
+// Máscara de Chassi
+const chassiInput = document.getElementById('chassi');
+chassiInput.addEventListener('input', () => {
+  let valor = chassiInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  chassiInput.value = valor.slice(0, 17);
+});
+
+// Máscara de Placa
+const placaInput = document.getElementById("placa");
+placaInput.addEventListener("input", () => {
+  let valor = placaInput.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (valor.length > 7) valor = valor.slice(0, 7);
+  if (valor.length > 3) valor = valor.slice(0, 3) + '-' + valor.slice(3);
+  placaInput.value = valor;
+});
+
+
+/* ==========================
+   Modal de Imagens
+========================== */
+const modal = document.getElementById("myModal");
+const modalContent = document.getElementById("modalContent");
+const spanClose = document.querySelector(".close");
+const prevBtn = document.querySelector(".prev");
+const nextBtn = document.querySelector(".next");
+
+let images = [];
+let currentIndex = 0;
+
+// Pré-visualizar imagens (máx 3)
+document.getElementById("imagens").addEventListener("change", (event) => {
+  const preview = document.getElementById("previewImagens");
+  preview.innerHTML = "";
+  images = [];
+
+  const files = Array.from(event.target.files);
+  if (files.length > 3) {
+    alert("Só é permitido incluir 3 imagens!");
+    return;
+  }
+
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      images.push(e.target.result);
+      const img = document.createElement("img");
+      img.src = e.target.result;
+      img.onclick = () => openModal(images.indexOf(e.target.result));
+      preview.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
+// Funções do Modal
+function openModal(index) {
+  currentIndex = index;
+  modal.style.display = "flex";
+  showImage();
+}
+
+function showImage() {
+  modalContent.innerHTML = '';
+  const img = document.createElement("img");
+  img.src = images[currentIndex];
+  modalContent.appendChild(img);
+}
+
+prevBtn.onclick = () => {
+  currentIndex = (currentIndex - 1 + images.length) % images.length;
+  showImage();
+};
+
+nextBtn.onclick = () => {
+  currentIndex = (currentIndex + 1) % images.length;
+  showImage();
+};
+
+spanClose.onclick = () => modal.style.display = "none";
+window.onclick = (event) => {
+  if (event.target === modal) modal.style.display = "none";
+};
+
+
+/* ==========================
+   PDF Preview
+========================== */
+const pdfWrapper = document.getElementById("previewPdfWrapper");
+let pdfUrl = null;
+
+document.getElementById("pdf").addEventListener("change", (event) => {
+  const file = event.target.files[0];
+  pdfWrapper.innerHTML = "";
+
+  if (file) {
+    pdfWrapper.classList.add("pdf-right"); // Move para a direita
+    pdfUrl = URL.createObjectURL(file);
+
+    const iframe = document.createElement("iframe");
+    iframe.src = pdfUrl;
+    pdfWrapper.appendChild(iframe);
+
+    const btn = document.createElement("button");
+    btn.innerText = "Abrir em tela cheia";
+    btn.onclick = () => window.open(pdfUrl, "_blank");
+    pdfWrapper.appendChild(btn);
+  } else {
+    pdfWrapper.classList.remove("pdf-right");
+  }
+});
+
+
+// Script da Máscara do Boletim de Ocorrência
+document.addEventListener("DOMContentLoaded", function() {
+  const boletim = document.getElementById("boletim");
+
+  boletim.addEventListener("input", function(e) {
+    let v = e.target.value.replace(/\D/g, ''); // remove tudo que não é número
+    if (v.length > 16) v = v.slice(0, 16); // limita a 16 números
+
+    let resultado = "";
+    if (v.length > 0) resultado += v.substring(0, 5);       // 00000
+    if (v.length >= 6) resultado += "/" + v.substring(5, 9); // /0000
+    if (v.length >= 10) resultado += "." + v.substring(9, 15); // .000000
+    if (v.length === 16) resultado += "-" + v.substring(15);   // -0
+
+    e.target.value = resultado;
+  });
+});
+
+// Script do Botão Próximo
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector("form");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault(); // impede envio padrão
+
+    // envia os dados para salvar.php via fetch
+    fetch(form.action, {
+      method: form.method,
+      body: new FormData(form)
+    }).then(response => {
+      // após salvar, redireciona
+      window.location.href = "Cad-veiculos.html";
+    }).catch(error => {
+      alert("Erro ao salvar os dados.");
+      console.error(error);
+    });
+  });
+});
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.querySelector('form');
+
+    form.addEventListener('submit', function(event) {
+        // Impede que o formulário seja enviado de forma padrão
+        event.preventDefault();
+
+        // 1. Coletar os dados do formulário
+        const dadosPolicial = {
+            // Supondo que você tenha campos com esses IDs no seu HTML
+            nome: document.getElementById('nome').value,
+            matricula: document.getElementById('matricula').value,
+            // ... adicione outros campos aqui
+        };
+
+        // 2. Simular o salvamento dos dados
+        console.log("Dados do policial salvos:", dadosPolicial);
+        
+        // Em um sistema real, aqui você enviaria os dados para um servidor
+        // Ex: fetch('/salvar-policial', { method: 'POST', body: JSON.stringify(dadosPolicial) });
+
+        // 3. Redirecionar para a próxima página
+        window.location.href = "../HTML/Cad-veiculos.html";
+    });
+});
+</script>
+<script>
+  
+//Script da Mascara do Boletim de Ocorrência
+document.addEventListener("DOMContentLoaded", function() {
+  const boletim = document.getElementById("boletim");
+
+  boletim.addEventListener("input", function(e) {
+    let v = e.target.value.replace(/\D/g, ''); // remove tudo que não é número
+    if (v.length > 16) v = v.slice(0, 16); // limita a 16 números
+
+    let resultado = "";
+    if (v.length > 0) resultado += v.substring(0, 5);       // 00000
+    if (v.length >= 6) resultado += "/" + v.substring(5, 9); // /0000
+    if (v.length >= 10) resultado += "." + v.substring(9, 15); // .000000
+    if (v.length === 16) resultado += "-" + v.substring(15);   // -0
+
+    e.target.value = resultado;
+  });
+});
+
+// Script da Máscara do Campo Tombo
+document.addEventListener("DOMContentLoaded", function() {
+  const tomboInput = document.getElementById("tombo");
+
+  tomboInput.addEventListener("input", function(e) {
+    let v = e.target.value.replace(/\D/g, ''); // remove tudo que não for número
+    if(v.length > 16) v = v.slice(0, 16); // limita a 16 dígitos
+
+    let formatted = "";
+    const pattern = [5,4,6,1]; // quantidade de números entre os símbolos
+    const separators = ['/', '.', '-'];
+    let idx = 0;
+
+    for(let i = 0; i < pattern.length; i++){
+      if(v.length > idx){
+        formatted += v.substr(idx, pattern[i]);
+        idx += pattern[i];
+        if(i < separators.length && idx < v.length) formatted += separators[i];
+      }
+    }
+
+    e.target.value = formatted;
+  });
+});
+
+
+
+// Script da Máscara do campo PJE
+  document.getElementById('pje').addEventListener('input', function(e) {
+    let valor = e.target.value.replace(/\D/g, ''); // Remove tudo que não for dígito
+    let formatado = '';
+
+    if (valor.length > 7) {
+      formatado += valor.substring(0, 7) + '.';
+      valor = valor.substring(7);
+    } else {
+      formatado += valor;
+      e.target.value = formatado;
+      return;
+    }
+
+    if (valor.length > 2) {
+      formatado += valor.substring(0, 2) + '.';
+      valor = valor.substring(2);
+    } else {
+      formatado += valor;
+      e.target.value = formatado;
+      return;
+    }
+
+    if (valor.length > 4) {
+      formatado += valor.substring(0, 4) + '.';
+      valor = valor.substring(4);
+    } else {
+      formatado += valor;
+      e.target.value = formatado;
+      return;
+    }
+    
+    if (valor.length > 1) {
+      formatado += valor.substring(0, 1) + '.';
+      valor = valor.substring(1);
+    } else {
+      formatado += valor;
+      e.target.value = formatado;
+      return;
+    }
+    
+    if (valor.length > 2) {
+      formatado += valor.substring(0, 2) + '.';
+      valor = valor.substring(2);
+    } else {
+      formatado += valor;
+      e.target.value = formatado;
+      return;
+    }
+    
+    formatado += valor.substring(0, 4);
+
+    e.target.value = formatado;
+  });
+</script>
+<script>
+  // Lista de Marcas de Veículos
+const marcasVeiculos = [
+  "Audi",
+  "BMW",
+  "BYD",
+  "Mitsubishi",
+  "Caoa Chery",
+  "Chevrolet",
+  "Citroën",
+  "FIAT",
+  "Ford",
+  "GWM",
+  "Honda",
+  "Hyundai",
+  "Jeep",
+  "Kia",
+  "Mercedes-Benz",
+  "Nissan",
+  "Peugeot",
+  "Renault",
+  "Toyota",
+  "Volkswagen"
+];
+
+// Lista de Cores de Veículos
+const coresVeiculos = [
+  "Branco",
+  "Preto",
+  "Cinza",
+  "Prata",
+  "Azul",
+  "Vermelho",
+  "Verde",
+  "Marrom/Bege",
+  "Amarelo/Laranja/Dourado"
+];
+
+// Inicializa a funcionalidade de autocomplete para os campos de Marca e Cor
+document.addEventListener("DOMContentLoaded", function() {
+    const inputMarca = document.getElementById("marca");
+    new Awesomplete(inputMarca, {
+        list: marcasVeiculos
+    });
+
+    const inputCor = document.getElementById("cor");
+    new Awesomplete(inputCor, {
+        list: coresVeiculos
+    });
+});
+
+// A função para mostrar/esconder o campo de observação do pátio também deve estar aqui
+function mostrarObservacaoOutro() {
+    const selectPatio = document.getElementById("patio");
+    const containerObservacao = document.getElementById("observacaoOutroContainer");
+    
+    if (selectPatio.value === "Outro") {
+        containerObservacao.style.display = "block";
+    } else {
+        containerObservacao.style.display = "none";
+    }
+}
+</script>
+<script>
+  // Lista de Tipos Penais
+const tiposPenais = [
+    "Homicídio Qualificado",
+    "Furto Qualificado",
+    "Roubo",
+    "Estupro",
+    "Tráfico de Drogas",
+    "Lesão Corporal Grave",
+    "Porte Ilegal de Arma de Fogo",
+    "Receptação",
+    "Sequestro e Cárcere Privado",
+    "Associação Criminosa",
+    "Latrocínio",
+    "Violência Doméstica",
+    "Crimes contra a Administração Pública",
+    "Crimes Ambientais",
+    "Ameaça",
+    "Injúria",
+    "Calúnia",
+    "Difamação",
+    "Estelionato",
+    "Apropriação Indébita",
+    // Adicione mais tipos penais aqui, se necessário
+];
+
+// Inicializando o Awesomplete para o campo Tipo Penal
+document.addEventListener("DOMContentLoaded", function() {
+    const inputTipoPenal = document.getElementById("tipo_penal");
+    
+    new Awesomplete(inputTipoPenal, {
+        list: tiposPenais
+    });
+});
+</script>
+<script>
+  
+function salvarEIr() {
+    const form = document.querySelector("form");
+
+    // Envia os dados do formulário via fetch (AJAX)
+    const dados = new FormData(form);
+    fetch("salvar.php", {
+        method: "POST",
+        body: dados
+    })
+    .then(response => {
+        if (response.ok) {
+            // Se salvar deu certo, abre Cad-veiculos.html
+            window.location.href = "Cad-veiculos.html";
+        } else {
+            alert("Erro ao salvar os dados!");
+        }
+    })
+    .catch(error => {
+        console.error("Erro:", error);
+        alert("Falha na conexão com o servidor!");
+    });
+}
+</script>
+<script>
+  // Script das Unidade Policiais
+
+// A sua lista de unidades cadastradas
+const unidadesCadastradas = [
+    "22ª SECCIONAL DE POLÍCIA DE ALTAMIRA",
+    "DELEGACIA DE HOMICÍDIOS DE ALTAMIRA",
+    "NÚCLEO DE APOIO À INVESTIGAÇÃO - ALTAMIRA",
+    "DELEGACIA DE POLÍCIA CIVIL DE CASTELO DOS SONHOS",
+    "DELEGACIA DE CONFLITOS AGRÁRIOS - ALTAMIRA",
+    "DELEGACIA DA MULHER (DEAM) - ALTAMIRA",
+    "DELEGACIA DE POLÍCIA DE ANAPÚ",
+    "DELEGACIA DE POLÍCIA DE BRASIL NOVO",
+    "DELEGACIA DE POLÍCIA DE MEDICILÂNDIA",
+    "DELEGACIA DE POLÍCIA DE PORTO DE MOZ",
+    "DELEGACIA DE POLÍCIA DE SENADOR JOSÉ PORFÍRIO",
+    "DELEGACIA DE POLÍCIA DE URUARÁ",
+    "DELEGACIA DE POLÍCIA DE VITÓRIA DO XINGU",
+    "DELEGACIA DE POLÍCIA CIVIL DE AMERICANO",
+    "DELEGACIA DE POLÍCIA CIVIL DE BUJARÚ",
+    "DIVISÃO DE HOMICÍDIOS - (CASTANHAL)",
+    "DELEGACIA DE POLÍCIA CIVIL DE CASTANHAL",
+    "12ª SECCIONAL URBANA JADERLÂNDIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE COLARES",
+    "DELEGACIA DE POLÍCIA CIVIL DE CONCÓRDIA DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE CURUÇA",
+    "DELEGACIA DE POLÍCIA CIVIL DE IGARAPÉ-AÇU",
+    "DELEGACIA DE POLÍCIA CIVIL DE INHANGAPI",
+    "DELEGACIA DE POLÍCIA CIVIL DE IRITUIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE MAGALHÃES BARATA",
+    "DELEGACIA DE POLÍCIA CIVIL DE MARACANÃ",
+    "DELEGACIA DE POLÍCIA CIVIL DE MARAPANIM",
+    "DELEGACIA DE POLÍCIA CIVIL DE MARUDÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTA IZABEL DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE QUATRO-BOCAS",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTA MARIA DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTO ANTÔNIO DO TAUÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO CAETANO DE ODIVELAS",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO DOMINGOS DO CAPIM",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO FRANCISCO DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO JOÃO DA PONTA",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO MIGUEL DO GUAMÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE TERRA ALTA",
+    "DELEGACIA DE POLÍCIA CIVIL DE TOMÉ-AÇU",
+    "DELEGACIA DE POLÍCIA CIVIL DE VIGIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE ABAETETUBA",
+    "DELEGACIA DE POLÍCIA CIVIL DE ACARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE BAIÃO",
+    "DELEGACIA DE POLÍCIA CIVIL DE BARCARENA",
+    "DELEGACIA DE POLÍCIA CIVIL DE CAMETÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE IGARAPÉ-MIRI",
+    "DELEGACIA DE POLÍCIA CIVIL DE LIMOEIRO DO AJURU",
+    "DELEGACIA DE POLÍCIA CIVIL DE MOCAJUBA",
+    "DELEGACIA DE POLÍCIA CIVIL DE MOJÚ",
+    "DELEGACIA DE POLÍCIA CIVIL DE OEIRAS DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE VILA DOS CABANOS",
+    "DELEGACIA DE POLÍCIA CIVIL DE CACHOEIRA DO ARARI",
+    "DELEGACIA DE POLÍCIA CIVIL DE MUANÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE PONTAS DE PEDRAS",
+    "DELEGACIA DE POLÍCIA CIVIL DE SALVATERRA",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTA CRUZ DO ARARI",
+    "DELEGACIA DE POLÍCIA CIVIL DE AUGUSTO CORRÊA",
+    "UNIDADE INTEGRADA PRO PAZ DE BONITO",
+    "UNIDADE INTEGRADA PRO PAZ DE BRAGANÇA",
+    "DELEGACIA DE POLÍCIA CIVIL DE CACHOEIRA DO PIRIÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE CAPANEMA",
+    "DELEGACIA DE POLÍCIA CIVIL DE CAPITÃO POÇO",
+    "DELEGACIA DE POLÍCIA CIVIL DE GARRAFÃO DO NORTE",
+    "DELEGACIA DE POLÍCIA CIVIL DE NOVA ESPERANÇA DO PIRIÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE NOVA TIMBOTEUA",
+    "DELEGACIA DE POLÍCIA CIVIL DE OURÉM",
+    "DELEGACIA DE POLÍCIA CIVIL DE PEIXE-BOI",
+    "DELEGACIA DE POLÍCIA CIVIL DE PRIMAVERA",
+    "UNIDADE INTEGRADA PRO PAZ QUATIPURU",
+    "DELEGACIA DE POLÍCIA CIVIL DE SALINÓPOLIS",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTA LUZIA DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTARÉM NOVO",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO JOÃO DE PIRABAS",
+    "DELEGACIA DE POLÍCIA CIVIL DE TRACUATEUA",
+    "DELEGACIA DE POLÍCIA CIVIL DE VISEU",
+    "DELEGACIA DE POLÍCIA CIVIL DE AURORA DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE DOM ELISEU",
+    "DELEGACIA DE POLÍCIA CIVIL DE IPIXUNA DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE MÃE DO RIO",
+    "DELEGACIA DE POLÍCIA CIVIL DE PARAGOMINAS",
+    "DELEGACIA DE POLÍCIA CIVIL DE ULIANOPOLIS",
+    "DELEGACIA DE POLÍCIA CIVIL DE AFUÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTA MARIA DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE ANAJÁS",
+    "DELEGACIA DE POLÍCIA CIVIL DE BAGRE",
+    "DELEGACIA DE POLÍCIA CIVIL DE BREVES",
+    "DELEGACIA DE POLÍCIA CIVIL DE CHAVES",
+    "DELEGACIA DE POLÍCIA CIVIL DE CURRALINHO",
+    "DELEGACIA DE POLÍCIA CIVIL DE GURUPÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE MELGAÇO",
+    "DELEGACIA DE POLÍCIA CIVIL DE PORTEL",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO SEBASTIÃO DA BOA VISTA",
+    "DELEGACIA DE POLÍCIA CIVIL DE BREU BRANCO",
+    "DELEGACIA DE POLÍCIA CIVIL DE GOIANÉSIA DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE JACUNDÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE NOVO REPARTIMENTO",
+    "DELEGACIA DE POLÍCIA CIVIL DE PACAJÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE TAILÂNDIA",
+    "15ª SECCIONAL URBANA DE POLÍCIA CIVIL TUCURUÍ",
+    "DELEGACIA DE POLÍCIA DE ABEL FIGUEIREDO",
+    "DELEGACIA DE POLÍCIA CIVIL DE BOM JESUS DO TOCANTINS",
+    "DELEGACIA DE POLÍCIA CIVIL DE BREJO GRANDE DO ARAGUAIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE CANAÃ DOS CARAJÁS",
+    "DELEGACIA DE POLÍCIA CIVIL DE CURIONÓPOLIS",
+    "DELEGACIA DE POLÍCIA CIVIL DE ELDORADO DOS CARAJÁS",
+    "DELEGACIA DE POLÍCIA CIVIL DE ITUPIRANGA",
+    "21ª SECCIONAL URBANA DE POLÍCIA CIVIL DE MARABÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE MARABÁ (CIDADE NOVA)",
+    "DELEGACIA ESPECIALIZADA EM CONFLITOS AGRÁRIOS DE MARABÁ (DECA)",
+    "DELEGACIA DE POLÍCIA CIVIL DE NOVA IPIXUNA",
+    "DELEGACIA DE POLÍCIA CIVIL DE PALESTINA DO PARÁ",
+    "20ª SECCIONAL URBANA DE POLÍCIA CIVIL DE PARAUAPEBAS",
+    "DELEGACIA DE POLÍCIA CIVIL DE RONDON DO PARÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO DOMINGOS DO ARAGUAIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO GERALDO DO ARAGUAIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO JOÃO DO ARAGUAIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE ALENQUER",
+    "DELEGACIA DE POLÍCIA CIVIL DE ALMERIM",
+    "DELEGACIA DE POLÍCIA CIVIL DE BELTERRA",
+    "DELEGACIA DE POLÍCIA CIVIL DE CURUÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE FARO",
+    "DELEGACIA DE POLÍCIA CIVIL DE JURUTI",
+    "DELEGACIA DE POLÍCIA CIVIL DE MOJUÍ DOS CAMPOS",
+    "DELEGACIA DE POLÍCIA CIVIL DE MONTE ALEGRE",
+    "DELEGACIA DE POLÍCIA CIVIL DE MONTE DOURADO",
+    "DELEGACIA DE POLÍCIA CIVIL DE ÓBIDOS",
+    "DELEGACIA DE POLÍCIA CIVIL DE ORIXIMINÁ",
+    "DELEGACIA DE POLÍCIA CIVIL DE PRAINHA",
+    "16ª SECCIONAL URBANA DE POLÍCIA CIVIL DE SANTARÉM",
+    "UNIDADE INTEGRADA PRO PAZ ALTER DO CHÃO (UIPP)",
+    "DELEGACIA ESPECIALIZADA NO ATENDIMENTO À MULHER (DEAM SANTARÉM)",
+    "DELEGACIA ESPECIALIZADA EM CONFLITOS AGRÁRIOS (DECA SANTARÉM)",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTARENZINHO (SANTARÉM)",
+    "DELEGACIA DE POLÍCIA CIVIL DE TERRA SANTA",
+    "DELEGACIA DE POLÍCIA CIVIL DE CONCEIÇÃO DO ARAGUAIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE CUMARU DO NORTE",
+    "DELEGACIA DE POLÍCIA CIVIL DE FLORESTA DO ARAGUAIAS",
+    "DELEGACIA DE POLÍCIA CIVIL DE PAU D'ARCO",
+    "DELEGACIA ESPECIALIZADA EM CONFLITOS AGRÁRIOS (DECA/REDENÇÃO)",
+    "DELEGACIA DE POLÍCIA CIVIL DE REDENÇÃO",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTA MARIA DAS BARREIRAS",
+    "DELEGACIA DE POLÍCIA CIVIL DE SANTANA DO ARAGUAIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE ÁGUA AZUL DO NORTE",
+    "DELEGACIA DE POLÍCIA CIVIL DE BANNACH",
+    "DELEGACIA DE POLÍCIA CIVIL DE OURILÂNDIA DO NORTE",
+    "DELEGACIA DE POLÍCIA CIVIL DE RIO MARIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE SÃO FÉLIZ DO XINGU",
+    "DELEGACIA DE POLÍCIA CIVIL DE SAPUCAIA",
+    "DELEGACIA DE POLÍCIA CIVIL DE TUCUMÃ",
+    "DELEGACIA DE POLÍCIA CIVIL DE XINGUARA",
+    "DELEGACIA DE POLÍCIA CIVIL DE AVEIRO",
+    "DELEGACIA DE POLÍCIA CIVIL DE CASTELO DOS SONHOS",
+    "DELEGACIA DE POLÍCIA CIVIL DE ITAITUBA",
+    "UNIDADE INTEGRADA PRO PAZ (JACAREACANGA)",
+    "DELEGACIA DE POLÍCIA CIVIL DE NOVO PROGRESSO",
+    "DELEGACIA DE POLÍCIA CIVIL DE PLACAS",
+    "DELEGACIA DE POLÍCIA CIVIL DE RURÓPOLIS",
+    "UNIDADE INTEGRADA PRO PAZ DE TRAIRÃO",
+    "DELEGACIA DE POLÍCIA CIVIL DE XINGUARA",
+    "DELEGACIA DE POLÍCIA CIVIL DE AVEIRO"
+];
+
+// Inicializando o Awesomplete com a lista
+document.addEventListener("DOMContentLoaded", function() {
+    const inputUnidade = document.getElementById("unidade");
+    
+    new Awesomplete(inputUnidade, {
+        list: unidadesCadastradas
+    });
+});
+</script>
+
+<footer>
+    <p>&copy; 2025 - Sistema Policial de Veículos</p>
+</footer>
+
+
+
+</body>
+</html>
